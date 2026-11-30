@@ -81,6 +81,15 @@ check("OFL licence shipped with fonts", fs.existsSync("app/fonts/ZenKakuGothicNe
 
 // Production assets / SEO files.
 for (const f of ["robots.txt", "sitemap.xml", "favicon.ico"]) check(`out/${f} exists`, fs.existsSync(path.join(out, f)));
+
+// Favicon: the Miuraya icon set is wired in, and the create-next-app default (Vercel triangle) is gone.
+const DEFAULT_NEXT_FAVICON_SHA256 = "2b8ad2d33455a8f736fc3a8ebf8f0bdea8848ad4c0db48a2833bd0f9cd775932";
+check("favicon.ico is not the create-next-app default", crypto.createHash("sha256").update(fs.readFileSync(path.join(out, "favicon.ico"))).digest("hex") !== DEFAULT_NEXT_FAVICON_SHA256);
+for (const [name, page] of Object.entries(pages)) {
+  const html = fs.readFileSync(path.join(out, page.file), "utf8");
+  check(`${name}: <link rel=icon> for favicon.ico and icon.png`, /rel="icon"[^>]*href="\/favicon\.ico/.test(html) && /rel="icon"[^>]*href="\/icon\.[^"]+\.png/.test(html));
+  check(`${name}: apple-touch-icon`, /rel="apple-touch-icon"[^>]*href="\/apple-icon\.[^"]+\.png/.test(html));
+}
 const sitemap = fs.readFileSync(path.join(out, "sitemap.xml"), "utf8");
 check("sitemap lists / and /en/", sitemap.includes("<loc>https://miuraya.yuge-zao.com/</loc>") && sitemap.includes("<loc>https://miuraya.yuge-zao.com/en/</loc>"));
 
