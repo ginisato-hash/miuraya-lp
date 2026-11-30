@@ -29,14 +29,8 @@ jobs:
           mkdir -p review-output/screenshots
           python3 -m http.server 8765 --bind 127.0.0.1 --directory review-output >/tmp/miuraya-preview.log 2>&1 &
           for i in {1..15}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
-          CHROME=$(command -v google-chrome || command -v chromium)
-          for design in a b; do
-            for lang in index en; do
-              for size in 1440,900 390,844; do
-                "$CHROME" --headless --disable-gpu --no-sandbox --hide-scrollbars --disable-dev-shm-usage --window-size="$size" --force-device-scale-factor=1 --virtual-time-budget=3500 --screenshot="review-output/screenshots/${design}-${lang}-${size/,/x}.png" "http://127.0.0.1:8765/$design/$lang.html"
-              done
-            done
-          done
+          export CHROME=$(command -v google-chrome || command -v chromium)
+          node design-review/render.mjs review-output
       - name: Store review files
         uses: actions/upload-artifact@v4
         with:
