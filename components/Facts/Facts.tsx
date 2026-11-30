@@ -1,25 +1,26 @@
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
-import styles from "./Facts.module.scss";
+import SectionHeading from "@/components/SectionHeading/SectionHeading";
+import s from "@/styles/design.module.scss";
 
 export default function Facts({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
 
   return (
-    <section className={styles.facts} aria-labelledby="facts-heading">
-      <div className={styles.inner}>
-        <h2 id="facts-heading" className={styles.heading} data-reveal>
-          {dict.facts.heading}
-        </h2>
-        <dl className={styles.grid} data-reveal>
-          {dict.facts.rows.map((row) => (
-            <div key={row.label} className={styles.row}>
-              <dt>{row.label}</dt>
-              <dd>{row.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+    <section
+      id="facts"
+      className={`${s.section} ${s["facts-section"]}`}
+      aria-labelledby="facts-heading"
+    >
+      <SectionHeading id="facts" title={dict.facts.heading} kicker="AT A GLANCE" />
+      <dl className={s.facts}>
+        {dict.facts.rows.map((row) => (
+          <div key={row.label}>
+            <dt>{row.label}</dt>
+            <dd>{row.value}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

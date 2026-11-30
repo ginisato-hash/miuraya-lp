@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import AppShell from "@/components/AppShell/AppShell";
-import { shipporiMincho } from "../fonts/shippori-mincho";
+import { zenKakuGothicNew } from "../fonts/zen-kaku-gothic-new";
 import { getDictionary } from "@/lib/i18n";
 import { siteUrl } from "@/lib/site-config";
 import "../globals.scss";
@@ -33,7 +33,7 @@ export default function EnRootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={shipporiMincho.variable}>
+    <html lang="en" className={zenKakuGothicNew.variable}>
       <body>
         <AppShell locale="en">{children}</AppShell>
       </body>

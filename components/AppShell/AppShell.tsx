@@ -1,6 +1,5 @@
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
-import RevealObserver from "@/components/RevealObserver/RevealObserver";
 import { getDictionary, localePath } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
 import { siteUrl } from "@/lib/site-config";
@@ -52,10 +51,6 @@ export default function AppShell({
       <Header locale={locale} />
       <main id="main-content">{children}</main>
       <Footer locale={locale} />
-      <RevealObserver />
-      <noscript>
-        <style>{`[data-reveal] { opacity: 1 !important; transform: none !important; }`}</style>
-      </noscript>
     </>
   );
 }

@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "verify:static": "node scripts/verify-static-output.mjs"
   },
   "dependencies": {
     "next": "16.4.2",
