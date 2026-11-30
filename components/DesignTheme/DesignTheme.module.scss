@@ -1,0 +1,439 @@
+// MIURAYA visual-only A/B themes. Existing section components, data, assets and interactions are the source of truth.
+// Scope is the root html element; original mode loads no visual override.
+// The design references are principles only; no third-party artwork, code, logo, copy or font is imported.
+
+.themeA:root {
+  --color-bg: #f6f1e4;
+  --color-bg-alt: #ede7d7;
+  --color-bg-dark: #233b35;
+  --color-text: #24322f;
+  --color-text-muted: #515d52;
+  --color-accent: #9c3e2b;
+  --color-border: #c7c6b4;
+  --font-family-heading: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --font-size-h1: clamp(2.25rem, 5.3vw, 5.2rem);
+  --font-size-h2: clamp(1.65rem, 3.2vw, 3.1rem);
+  --font-size-h3: clamp(1.13rem, 1.7vw, 1.5rem);
+  --line-height-heading: 1.32;
+  --line-height-body: 1.85;
+  --space-xs: .875rem;
+  --space-sm: 1.4rem;
+  --space-md: 2.25rem;
+  --space-lg: 3.8rem;
+  --space-xl: clamp(3.5rem, 7.5vw, 7.75rem);
+  --space-section: var(--space-xl);
+  --content-max-width: 90rem;
+  --content-padding-inline: clamp(1.25rem, 5vw, 5.5rem);
+  --prose-max-width: 42rem;
+  --design-radius: clamp(1rem, 2.2vw, 2.2rem);
+  --design-ink: #233b35;
+  --design-blue: #244c6b;
+  --design-red: #9c3e2b;
+  --design-yellow: #e1bc69;
+  --design-gap: clamp(1.25rem, 4vw, 4.5rem);
+}
+
+.themeB:root {
+  --color-bg: #f5f3ee;
+  --color-bg-alt: #ebe7de;
+  --color-bg-dark: #202b32;
+  --color-text: #282a28;
+  --color-text-muted: #545650;
+  --color-accent: #465861;
+  --color-border: #bdb9ad;
+  --font-family-heading: var(--font-shippori-mincho), "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-size-h1: clamp(1.9rem, 4.1vw, 4.1rem);
+  --font-size-h2: clamp(1.55rem, 2.6vw, 2.65rem);
+  --font-size-h3: clamp(1.1rem, 1.4vw, 1.38rem);
+  --line-height-heading: 1.55;
+  --line-height-body: 2;
+  --space-xs: .75rem;
+  --space-sm: 1.5rem;
+  --space-md: 2.5rem;
+  --space-lg: 4.5rem;
+  --space-xl: clamp(4.75rem, 10vw, 10rem);
+  --space-section: var(--space-xl);
+  --content-max-width: 88rem;
+  --content-padding-inline: clamp(1.25rem, 7vw, 7rem);
+  --prose-max-width: 42rem;
+  --design-radius: 0px;
+  --design-ink: #202b32;
+  --design-gap: clamp(1.5rem, 5vw, 5.5rem);
+}
+
+// Shared responsive/accessibility layer. Never hide, reorder or replace factual content.
+.themeA,
+.themeB {
+  :global(body) { overflow-wrap: break-word; }
+  :global(h1), :global(h2), :global(h3) { overflow-wrap: break-word; }
+  :global(#main-content > section) { scroll-margin-top: 1.5rem; }
+  :global(#main-content > section:not([aria-labelledby="hero-heading"]) > div:first-child) { min-width: 0; }
+  :global(#main-content .prose) { min-width: 0; }
+  :global(#main-content .prose p + p) { margin-top: .9em; }
+  :global(#main-content img:not([src*="/logo/"])) { max-width: 100%; }
+  :global(#main-content a), :global(#main-content button) { overflow-wrap: anywhere; }
+  :global(body > header) { border-bottom: 1px solid var(--color-border); }
+  :global(body > header > div:first-child) {
+    max-width: none;
+    min-height: 76px;
+    padding-inline: clamp(1rem, 3vw, 3.5rem);
+  }
+  :global(body > header nav a) {
+    font-size: .84rem;
+    letter-spacing: .025em;
+  }
+  :global(body > header nav a[href="#reservation"]) {
+    border: 1px solid var(--color-text);
+    padding-inline: 1.2em;
+    min-height: 44px;
+  }
+  :global(body > header a[href="#contact"]) { white-space: normal; }
+  :global(#main-content > section[aria-labelledby="hero-heading"]) {
+    display: grid;
+    position: relative;
+    overflow: visible;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    isolation: isolate;
+  }
+  // Existing Hero DOM: photo, text/logo, scroll indicator. Its image uses next/image fill.
+  :global(#main-content > section[aria-labelledby="hero-heading"] > div:nth-of-type(1)) {
+    position: relative;
+    inset: auto;
+    min-width: 0;
+    overflow: hidden;
+    min-height: 380px;
+  }
+  :global(#main-content > section[aria-labelledby="hero-heading"] > div:nth-of-type(1) > img) {
+    object-fit: cover;
+    object-position: 50% 42%;
+    animation: none;
+  }
+  :global(#main-content > section[aria-labelledby="hero-heading"] > div:nth-of-type(1) > div) {
+    background: transparent;
+  }
+  :global(#main-content > section[aria-labelledby="hero-heading"] > div:nth-of-type(2)) {
+    position: relative;
+    min-width: 0;
+    height: auto;
+    text-align: left;
+    align-items: flex-start;
+    justify-content: center;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    padding: clamp(2rem, 5vw, 5rem);
+    color: #fff;
+    background: var(--design-ink);
+  }
+  :global(#main-content > section[aria-labelledby="hero-heading"] > div:nth-of-type(2) > span) {
+    width: clamp(105px, 13vw, 185px);
+    max-width: 100%;
+    filter: none;
+    animation: none;
+  }
+  :global(#hero-heading) {
+    color: #fff;
+    animation: none;
+    max-width: 15ch;
+    letter-spacing: .035em;
+    font-size: var(--font-size-h1);
+    line-height: var(--line-height-heading);
+  }
+  :global(#main-content > section[aria-labelledby="hero-heading"] > div:nth-of-type(3)) {
+    position: relative;
+    inset: auto;
+    transform: none;
+    animation: none;
+    opacity: 1;
+    justify-self: start;
+    align-self: center;
+    flex-direction: row;
+    color: var(--color-text-muted);
+    gap: .65rem;
+    margin: 0;
+    letter-spacing: .12em;
+  }
+  :global(#main-content > section[aria-labelledby="hero-heading"] > div:nth-of-type(3) > span:last-child) {
+    width: 24px;
+    height: 1px;
+    background: currentColor;
+    animation: none;
+  }
+  :global(#main-content > section[aria-labelledby="facts-heading"] > div > dl) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: 0;
+    max-width: none;
+  }
+  :global(#main-content > section[aria-labelledby="facts-heading"] > div > dl > div) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .45rem;
+    padding: 1.15rem 1rem;
+    border: 0;
+    border-top: 1px solid var(--color-border);
+    min-width: 0;
+  }
+  :global(#main-content > section[aria-labelledby="facts-heading"] dt) { flex: 0 0 auto; font-weight: 600; font-size: .83rem; }
+  :global(#main-content > section[aria-labelledby="facts-heading"] dd) { flex: 0 0 auto; margin: 0; font-size: 1rem; text-align: left; }
+  :global(#main-content > section[aria-labelledby="philosophy-heading"] h2) {
+    font-size: var(--font-size-h1);
+    line-height: var(--line-height-heading);
+  }
+  :global(#main-content #rooms ul) { min-width: 0; }
+  :global(#main-content #rooms li) { min-width: 0; }
+  :global(#main-content #rooms dl) { min-width: 0; }
+  :global(#main-content #rooms dd) { text-align: end; }
+  :global(#main-content #common-space img), :global(#main-content #onsen img), :global(#main-content #architecture img), :global(#main-content #rooms img), :global(#main-content #kansoshitsu img), :global(#main-content #town img) {
+    border-radius: var(--design-radius);
+  }
+  :global(#main-content #reservation a), :global(#main-content #contact a[href^="mailto:"]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    padding: .9rem 1.4rem;
+    background: var(--design-ink);
+    color: #fff;
+    border: 1px solid var(--design-ink);
+    border-radius: var(--design-radius);
+    font-weight: 600;
+    text-decoration: none;
+    text-align: left;
+  }
+  :global(#main-content #reservation a:hover), :global(#main-content #contact a[href^="mailto:"]:hover) {
+    background: var(--color-bg);
+    color: var(--design-ink);
+    border-color: var(--design-ink);
+  }
+  :global(#main-content #precautions) { background: var(--color-bg-dark); color: #fff; }
+  :global(#main-content #precautions li) { border-color: rgba(255,255,255,.4); }
+  :global(#main-content #precautions p) { color: #fff; }
+  :global(#main-content #contact p) { overflow-wrap: anywhere; }
+  :global(body > footer) { background: var(--design-ink); color: #fff; }
+  :global(body > footer a) { color: #fff; overflow-wrap: anywhere; }
+  :global(:focus-visible) { outline: 3px solid currentColor; outline-offset: 4px; }
+  @media (min-width: 960px) {
+    :global(#main-content #architecture > div:first-child), :global(#main-content #common-space > div:first-child), :global(#main-content #kansoshitsu > div:first-child) {
+      display: grid;
+      grid-template-columns: minmax(240px, .78fr) minmax(0, 1.22fr);
+      align-items: start;
+      gap: var(--design-gap);
+    }
+    :global(#main-content #architecture > div:first-child > div:nth-child(2)), :global(#main-content #common-space > div:first-child > div:nth-child(2)), :global(#main-content #kansoshitsu > div:first-child > div:nth-child(2)) {
+      min-width: 0;
+      margin: 0;
+    }
+    :global(#main-content #onsen > div:first-child) {
+      display: grid;
+      grid-template-columns: minmax(240px, .8fr) minmax(0, 1.2fr);
+      align-items: start;
+      gap: var(--design-gap);
+    }
+    :global(#main-content #onsen > div:first-child > p) { grid-column: 1 / -1; }
+    :global(#main-content #town) {
+      display: grid;
+      grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr);
+      align-items: center;
+      gap: var(--design-gap);
+      padding-inline: var(--content-padding-inline);
+      padding-block: var(--space-xl);
+    }
+    :global(#main-content #town > div) { min-width: 0; width: auto; margin: 0; padding: 0; }
+    :global(#main-content #town img) { width: 100%; height: auto; min-height: 0; }
+    :global(#main-content #stay-style ol) {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      align-items: start;
+      gap: clamp(1.2rem, 3vw, 2.6rem);
+    }
+    :global(#main-content #stay-style ol > li) {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .8rem;
+      min-width: 0;
+      border-top: 1px solid var(--color-border);
+      padding-top: 1.5rem;
+    }
+  }
+  @media (max-width: 767px) {
+    :global(body > header > div:first-child) { min-height: 64px; padding-inline: 1rem; gap: .5rem; }
+    :global(body > header a[href="#contact"]) { font-size: .8rem; }
+    :global(#main-content > section[aria-labelledby="hero-heading"] > div:nth-of-type(1)) { min-height: 260px; }
+    :global(#main-content > section[aria-labelledby="hero-heading"] > div:nth-of-type(2)) { padding: 1.75rem 1.35rem 2.2rem; }
+    :global(#hero-heading) { max-width: 100%; font-size: clamp(1.8rem,7vw,2.75rem); }
+    :global(#main-content #reservation a), :global(#main-content #contact a[href^="mailto:"]) { max-width: 100%; }
+  }
+}
+
+// A: town-led, approachable editorial graphics. A real Miuraya photograph replaces the
+// reference's proprietary illustration; the geometry and palette are independently drawn.
+.themeA {
+  :global(body > header nav a[href="#reservation"]) {
+    color: #fff;
+    background: var(--design-red);
+    border-color: var(--design-red);
+    border-radius: 99px;
+  }
+  :global(body > header nav a[href="#reservation"]:hover) { color: #fff; background: var(--design-ink); }
+  :global(#main-content > section[aria-labelledby="hero-heading"]) {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.35fr);
+    gap: 1rem;
+    margin: clamp(.75rem, 2.6vw, 2.75rem) clamp(1rem, 4vw, 4rem) 0;
+  }
+  :global(#main-content > section[aria-labelledby="hero-heading"] > div:nth-of-type(1)) {
+    grid-column: 2;
+    grid-row: 1;
+    border-radius: var(--design-radius);
+    min-height: clamp(440px, 44vw, 660px);
+  }
+  :global(#main-content > section[aria-labelledby="hero-heading"] > div:nth-of-type(2)) {
+    grid-column: 1;
+    grid-row: 1;
+    border-radius: var(--design-radius);
+    background: var(--design-blue);
+    overflow: hidden;
+  }
+  :global(#main-content > section[aria-labelledby="hero-heading"] > div:nth-of-type(2)::before) {
+    content: "";
+    position: absolute;
+    inset: auto -2rem -4rem auto;
+    width: clamp(10rem, 25vw, 25rem);
+    aspect-ratio: 1;
+    border: 1.8rem solid rgba(255,255,255,.09);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  :global(#main-content > section[aria-labelledby="hero-heading"] > div:nth-of-type(3)) { grid-column: 1 / -1; }
+  :global(#main-content > section[aria-labelledby="facts-heading"]) {
+    padding-block: clamp(2rem,5vw,4rem);
+  }
+  :global(#main-content > section[aria-labelledby="facts-heading"] > div > dl) {
+    border: 1px solid var(--color-border);
+    border-radius: 1.2rem;
+    background: #fffaf0;
+    padding: .4rem;
+  }
+  :global(#main-content > section[aria-labelledby="philosophy-heading"]) {
+    background: var(--design-yellow);
+    color: var(--design-ink);
+    border: 0;
+  }
+  :global(#main-content > section[aria-labelledby="philosophy-heading"] .prose) {
+    max-width: 62rem;
+    margin: 0;
+  }
+  :global(#main-content > section[aria-labelledby="philosophy-heading"] h2) {
+    font-weight: 750;
+    letter-spacing: -.015em;
+  }
+  :global(#main-content > section[aria-labelledby="philosophy-heading"] .prose p) {
+    max-width: 42rem;
+    font-size: clamp(1rem,1.6vw,1.2rem);
+  }
+  :global(#main-content > section[aria-labelledby="philosophy-heading"] .prose span) { color: var(--design-ink); }
+  :global(#main-content > section:not([aria-labelledby="hero-heading"]):not([aria-labelledby="philosophy-heading"]):not(#precautions) h2) {
+    letter-spacing: -.02em;
+    font-weight: 720;
+  }
+  :global(#main-content #about), :global(#main-content #amenities), :global(#main-content #access) { border-top: 1px solid var(--color-border); }
+  :global(#main-content #town) { background: #e3e9de; }
+  :global(#main-content #onsen) { background: #faf6ed; }
+  :global(#main-content #rooms) { background: #eae1cf; }
+  :global(#main-content #common-space) { background: #faf6ed; }
+  :global(#main-content #kansoshitsu) { background: #e7ddd2; color: var(--color-text); }
+  :global(#main-content #stay-style) { background: #e3e9de; }
+  :global(#main-content #reservation) { background: var(--design-yellow); color: var(--design-ink); }
+  :global(#main-content #contact) { background: #faf6ed; color: var(--color-text); }
+  :global(#main-content #reservation a) { background: var(--design-red); border-color: var(--design-red); border-radius: 99px; }
+  :global(#main-content #reservation a:hover) { background: #fffaf0; color: var(--design-red); }
+  @media (min-width: 960px) {
+    :global(#main-content #rooms > div:first-child > ul) { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.1rem; }
+    :global(#main-content #rooms > div:first-child > ul > li) {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: .7rem;
+      border: 1px solid var(--color-border);
+      border-radius: 1.25rem;
+      padding: 1.45rem;
+      background: #fffaf0;
+    }
+    :global(#main-content #rooms > div:first-child > ul > li > dl) { display: flex; }
+  }
+  @media (max-width: 767px) {
+    :global(#main-content > section[aria-labelledby="hero-heading"]) { grid-template-columns: minmax(0,1fr); gap: .65rem; }
+    :global(#main-content > section[aria-labelledby="hero-heading"] > div:nth-of-type(1)) { grid-column: 1; grid-row: 1; min-height: clamp(250px,68vw,420px); }
+    :global(#main-content > section[aria-labelledby="hero-heading"] > div:nth-of-type(2)) { grid-column: 1; grid-row: 2; }
+  }
+}
+
+// B: architecture-led, calm typographic hierarchy and precise straight edges.
+.themeB {
+  :global(body > header nav a[href="#reservation"]) { border-radius: 0; color: var(--design-ink); }
+  :global(body > header nav a[href="#reservation"]:hover) { color: #fff; background: var(--design-ink); }
+  :global(#main-content > section[aria-labelledby="hero-heading"]) {
+    grid-template-columns: minmax(0, .7fr) minmax(0, 1.5fr);
+    gap: 0;
+    margin: 0 0 clamp(1rem,3vw,3rem);
+    background: var(--color-bg);
+  }
+  :global(#main-content > section[aria-labelledby="hero-heading"] > div:nth-of-type(1)) {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: clamp(450px, 53vw, 760px);
+  }
+  :global(#main-content > section[aria-labelledby="hero-heading"] > div:nth-of-type(2)) {
+    grid-column: 1;
+    grid-row: 1;
+    padding-inline: clamp(1.5rem, 4.2vw, 4.8rem);
+    background: var(--design-ink);
+  }
+  :global(#hero-heading) { font-weight: 500; letter-spacing: .085em; font-size: clamp(1.7rem,3.15vw,3.4rem); }
+  :global(#main-content > section[aria-labelledby="hero-heading"] > div:nth-of-type(3)) {
+    grid-column: 1 / -1;
+    padding: 1rem var(--content-padding-inline);
+  }
+  :global(#main-content > section[aria-labelledby="facts-heading"]) { padding-block: clamp(2.5rem,5vw,4.75rem); border-bottom: 1px solid var(--color-border); }
+  :global(#main-content > section[aria-labelledby="facts-heading"] > div > dl) { border-bottom: 1px solid var(--color-border); }
+  :global(#main-content > section[aria-labelledby="philosophy-heading"]) { border: 0; background: var(--color-bg); }
+  :global(#main-content > section[aria-labelledby="philosophy-heading"] .prose) { margin-inline: auto; text-align: center; max-width: 50rem; }
+  :global(#main-content > section[aria-labelledby="philosophy-heading"] .prose > div) { justify-content: center; }
+  :global(#main-content > section[aria-labelledby="philosophy-heading"] h2) { letter-spacing: .13em; font-weight: 500; }
+  :global(#main-content > section[aria-labelledby="philosophy-heading"] p) { max-width: 42rem; margin-inline: auto; text-align: left; }
+  :global(#main-content > section:not([aria-labelledby="hero-heading"]) h2) { font-weight: 500; letter-spacing: .07em; }
+  :global(#main-content #about), :global(#main-content #amenities), :global(#main-content #access), :global(#main-content #reservation), :global(#main-content #contact) { border-top: 1px solid var(--color-border); }
+  :global(#main-content #architecture), :global(#main-content #rooms) { background: var(--color-bg-alt); }
+  :global(#main-content #town), :global(#main-content #onsen), :global(#main-content #common-space), :global(#main-content #kansoshitsu), :global(#main-content #stay-style), :global(#main-content #contact) { background: var(--color-bg); color: var(--color-text); }
+  :global(#main-content #reservation) { background: var(--color-bg-alt); color: var(--color-text); }
+  :global(#main-content #rooms li) { border-color: var(--color-border); }
+  @media (min-width: 960px) {
+    :global(#main-content #architecture > div:first-child), :global(#main-content #kansoshitsu > div:first-child) {
+      grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+      align-items: center;
+    }
+    :global(#main-content #architecture > div:first-child > div:nth-child(2)) { flex-direction: column; }
+    :global(#main-content #architecture > div:first-child > div:nth-child(2) > div:nth-child(2)) { margin-left: 14%; width: 86%; }
+    :global(#main-content #town) { border-top: 1px solid var(--color-border); }
+    :global(#main-content #common-space > div:first-child) { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+  }
+  @media (max-width: 767px) {
+    :global(#main-content > section[aria-labelledby="hero-heading"]) { grid-template-columns: minmax(0, 1fr); }
+    :global(#main-content > section[aria-labelledby="hero-heading"] > div:nth-of-type(1)) { grid-column: 1; grid-row: 1; min-height: clamp(300px,75vw,450px); }
+    :global(#main-content > section[aria-labelledby="hero-heading"] > div:nth-of-type(2)) { grid-column: 1; grid-row: 2; padding: 2.3rem 1.5rem; }
+    :global(#hero-heading) { font-size: clamp(1.7rem,6.7vw,2.6rem); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .themeA, .themeB {
+    :global(#main-content [data-motion]), :global(#main-content [data-reveal]) {
+      animation: none !important;
+      transition: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+  }
+}
