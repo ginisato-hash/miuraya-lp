@@ -1,4 +1,4 @@
-name: Miuraya standalone design review
+name: Miuraya B Yuge typography preview
 on:
   pull_request:
     types: [opened, synchronize, reopened]
@@ -13,28 +13,30 @@ jobs:
   review:
     if: github.event.pull_request.head.ref == 'review/miuraya-standalone-design-20261130' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 4
     steps:
       - uses: actions/checkout@v4
-      - name: Generate both design mockups with existing local assets
+      - name: Generate existing A and B from local assets
         run: node design-review/build.mjs review-output
-      - name: Install Japanese font fallback for screenshots if missing
+      - name: Retrieve exact fonts from the Yuge site, verify Git blob hashes
         run: |
-          if ! fc-list :lang=ja | grep -q .; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq fonts-noto-cjk
-          fi
-      - name: Render desktop and mobile in Chrome
+          set -euo pipefail
+          cd review-output/assets
+          base=https://yuge-83kup7yfn45w.pages.dev/assets/fonts
+          for weight in Medium Bold; do
+            file=ZenKakuGothicNew-$weight.woff2
+            curl --fail --silent --show-error --location --max-time 30 "$base/$file" -o "$file"
+            if [ "$weight" = Medium ]; then sha=688868810eba20127c15b4ba3ae7f509c303b7f9; else sha=29c056b2203b7323426f24dfb8539f8cd9a6ee85; fi
+            test "$(git hash-object "$file")" = "$sha"
+            echo "PASS $file matches approved Yuge source $sha"
+          done
+      - name: Build B typography-only preview
         run: |
-          mkdir -p review-output/screenshots
-          python3 -m http.server 8765 --bind 127.0.0.1 --directory review-output >/tmp/miuraya-preview.log 2>&1 &
-          for i in {1..15}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
-          export CHROME=$(command -v google-chrome || command -v chromium)
-          node design-review/render.mjs review-output
-      - name: Store review files
-        uses: actions/upload-artifact@v4
+          cp design-review/b-trunk.css review-output/assets/
+          node design-review/trunk-preview.mjs review-output trunk-preview
+      - uses: actions/upload-artifact@v4
         with:
-          name: miuraya-design-review
-          path: review-output/
+          name: miuraya-b-trunk-preview
+          path: trunk-preview/
           retention-days: 7
           if-no-files-found: error
