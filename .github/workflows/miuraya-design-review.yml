@@ -1,0 +1,46 @@
+name: Miuraya standalone design review
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+    paths: ['design-review/**', '.github/workflows/miuraya-design-review.yml']
+permissions:
+  contents: read
+concurrency:
+  group: miuraya-design-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  review:
+    if: github.event.pull_request.head.ref == 'review/miuraya-standalone-design-20261130' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate both design mockups with existing local assets
+        run: node design-review/build.mjs review-output
+      - name: Install Japanese font fallback for screenshots if missing
+        run: |
+          if ! fc-list :lang=ja | grep -q .; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq fonts-noto-cjk
+          fi
+      - name: Render desktop and mobile in Chrome
+        run: |
+          mkdir -p review-output/screenshots
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory review-output >/tmp/miuraya-preview.log 2>&1 &
+          for i in {1..15}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          CHROME=$(command -v google-chrome || command -v chromium)
+          for design in a b; do
+            for lang in index en; do
+              for size in 1440,900 390,844; do
+                "$CHROME" --headless --disable-gpu --no-sandbox --hide-scrollbars --disable-dev-shm-usage --window-size="$size" --force-device-scale-factor=1 --virtual-time-budget=3500 --screenshot="review-output/screenshots/${design}-${lang}-${size/,/x}.png" "http://127.0.0.1:8765/$design/$lang.html"
+              done
+            done
+          done
+      - name: Store review files
+        uses: actions/upload-artifact@v4
+        with:
+          name: miuraya-design-review
+          path: review-output/
+          retention-days: 7
+          if-no-files-found: error
