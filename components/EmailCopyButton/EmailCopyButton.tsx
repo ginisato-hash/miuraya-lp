@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import styles from "./EmailCopyButton.module.scss";
+import s from "@/styles/design.module.scss";
 
 async function copyText(text: string): Promise<boolean> {
   if (typeof navigator !== "undefined" && navigator.clipboard && window.isSecureContext) {
@@ -52,7 +52,7 @@ export default function EmailCopyButton({
   };
 
   return (
-    <button type="button" className={styles.copyButton} onClick={handleClick}>
+    <button type="button" className={s["copy-email"]} onClick={handleClick}>
       <span role="status" aria-live="polite">
         {copied ? copiedLabel : label}
       </span>

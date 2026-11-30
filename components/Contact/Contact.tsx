@@ -2,9 +2,9 @@ import site from "@/data/site.json";
 import type { SiteInfo } from "@/types/site";
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
-import JaText from "@/components/JaText/JaText";
 import EmailCopyButton from "@/components/EmailCopyButton/EmailCopyButton";
-import styles from "./Contact.module.scss";
+import SectionHeading from "@/components/SectionHeading/SectionHeading";
+import s from "@/styles/design.module.scss";
 
 const siteInfo: SiteInfo = site;
 
@@ -16,23 +16,28 @@ export default function Contact({ locale }: { locale: Locale }) {
   )}&body=${encodeURIComponent(mailBody)}`;
 
   return (
-    <section id="contact" className={styles.section} aria-labelledby="contact-heading">
-      <div className={`${styles.inner} prose`} data-reveal>
-        <h2 id="contact-heading">{dict.contact.heading}</h2>
-        <p className={styles.lead}>
-          <JaText text={dict.contact.lead} locale={locale} />
-        </p>
-        <div className={styles.action}>
-          <a className={styles.mailButton} href={mailtoHref}>
-            {dict.contact.mailButtonLabel}
-          </a>
-          <p className={styles.emailText}>{siteInfo.contactEmail}</p>
-          <EmailCopyButton
-            email={siteInfo.contactEmail}
-            label={dict.contact.copyButtonLabel}
-            copiedLabel={dict.contact.copiedLabel}
-          />
-        </div>
+    <section
+      id="contact"
+      className={`${s.section} ${s["contact-section"]}`}
+      aria-labelledby="contact-heading"
+    >
+      <SectionHeading id="contact" title={dict.contact.heading} kicker="Contact" />
+      <div className={s.copy}>
+        <p>{dict.contact.lead}</p>
+      </div>
+      <div className={s["contact-actions"]}>
+        <a className={s.button} href={mailtoHref}>
+          {dict.contact.mailButtonLabel}
+          <span aria-hidden="true" className={s.arrow}>
+            ↗
+          </span>
+        </a>
+        <p>{siteInfo.contactEmail}</p>
+        <EmailCopyButton
+          email={siteInfo.contactEmail}
+          label={dict.contact.copyButtonLabel}
+          copiedLabel={dict.contact.copiedLabel}
+        />
       </div>
     </section>
   );

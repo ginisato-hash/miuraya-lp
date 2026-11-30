@@ -1,49 +1,41 @@
 import Image from "next/image";
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
-import styles from "./Hero.module.scss";
+import { photoSizes } from "@/lib/photos";
+import Logo from "@/components/Logo/Logo";
+import s from "@/styles/design.module.scss";
 
 export default function Hero({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
-  const isEn = locale === "en";
-  const logoSrc = isEn
-    ? "/images/logo/miuraya-logo-white-full.svg"
-    : "/images/logo/miuraya-logo-white-mark.svg";
-  const logoWrapClass = isEn ? styles.logoWrapFull : styles.logoWrap;
-  const logoImgClass = isEn ? styles.logoFull : styles.logo;
+  const [width, height] = photoSizes["exterior-street"];
 
   return (
-    <section className={styles.hero} aria-labelledby="hero-heading">
-      <div className={styles.photo}>
+    <section id="hero" className={s.hero} aria-labelledby="hero-heading">
+      <div className={s["hero-image"]}>
         <Image
           src="/images/photos/exterior-street.jpg"
           alt={dict.hero.imageAlt}
-          fill
+          width={width}
+          height={height}
           priority
-          sizes="100vw"
-          className={styles.photoImg}
-          data-motion
         />
-        <div className={styles.scrim} aria-hidden="true" />
       </div>
-      <div className={styles.content}>
-        <span className={logoWrapClass} data-motion>
-          <Image
-            src={logoSrc}
-            alt=""
-            width={1123}
-            height={794}
-            className={logoImgClass}
-          />
-        </span>
-        <h1 id="hero-heading" className={styles.tagline} data-motion>
-          {dict.hero.tagline}
-        </h1>
+      <div className={s.veil} aria-hidden="true" />
+      <div className={s["hero-emblem"]}>
+        <Logo locale={locale} tone="white" alt="" priority />
       </div>
-      <div className={styles.scrollIndicator} aria-hidden="true" data-motion>
-        <span>{dict.hero.scrollLabel}</span>
-        <span className={styles.scrollLine} data-motion />
+      <div className={s["hero-title"]}>
+        <h1 id="hero-heading">{dict.hero.tagline}</h1>
+        <p>{dict.facts.rows[0].value}</p>
       </div>
+      <a className={s["scroll-note"]} href="#philosophy">
+        {dict.hero.scrollLabel}
+        <span aria-hidden="true">⌄</span>
+      </a>
+      <a className={s.reserve} href="#reservation">
+        {dict.header.nav.reservation}
+        <small aria-hidden="true">RESERVATION</small>
+      </a>
     </section>
   );
 }

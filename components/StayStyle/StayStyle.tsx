@@ -1,6 +1,7 @@
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
-import styles from "./StayStyle.module.scss";
+import SectionHeading from "@/components/SectionHeading/SectionHeading";
+import s from "@/styles/design.module.scss";
 
 export default function StayStyle({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
@@ -8,28 +9,26 @@ export default function StayStyle({ locale }: { locale: Locale }) {
   return (
     <section
       id="stay-style"
-      className={styles.section}
+      className={`${s.section} ${s["stay-section"]}`}
       aria-labelledby="stay-style-heading"
     >
-      <div className={styles.inner}>
-        <div className="prose" data-reveal>
-          <h2 id="stay-style-heading">{dict.stayStyle.heading}</h2>
-          <p className={styles.lead}>{dict.stayStyle.lead}</p>
-        </div>
-        <ol className={styles.timeline} data-reveal>
-          {dict.stayStyle.steps.map((step) => (
-            <li key={step.id} className={styles.step}>
-              <span className={styles.stepNumber} aria-hidden="true">
-                {step.number}
-              </span>
-              <h3>{step.heading}</h3>
-              {step.body?.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </li>
-          ))}
-        </ol>
+      <SectionHeading id="stay-style" title={dict.stayStyle.heading} kicker="How to stay" />
+      <div className={s.copy}>
+        <p>{dict.stayStyle.lead}</p>
       </div>
+      <ol className={s["stay-steps"]}>
+        {dict.stayStyle.steps.map((step) => (
+          <li key={step.id} id={step.id}>
+            <span className={s["step-number"]} aria-hidden="true">
+              {step.number}
+            </span>
+            <h3>{step.heading}</h3>
+            {step.body?.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

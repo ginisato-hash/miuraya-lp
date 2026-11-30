@@ -1,7 +1,7 @@
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
-import JaText from "@/components/JaText/JaText";
-import styles from "./Amenities.module.scss";
+import SectionHeading from "@/components/SectionHeading/SectionHeading";
+import s from "@/styles/design.module.scss";
 
 export default function Amenities({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
@@ -9,16 +9,12 @@ export default function Amenities({ locale }: { locale: Locale }) {
   return (
     <section
       id="amenities"
-      className={styles.section}
+      className={`${s.section} ${s["plain-section"]}`}
       aria-labelledby="amenities-heading"
     >
-      <div className={styles.inner}>
-        <div className="prose" data-reveal>
-          <h2 id="amenities-heading">{dict.amenities.heading}</h2>
-          <p className={styles.lead}>
-            <JaText text={dict.amenities.lead} locale={locale} />
-          </p>
-        </div>
+      <SectionHeading id="amenities" title={dict.amenities.heading} kicker="Amenities" />
+      <div className={s.copy}>
+        <p>{dict.amenities.lead}</p>
       </div>
     </section>
   );

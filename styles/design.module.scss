@@ -1,0 +1,6 @@
+// Page design layer: approved B x Yuge/TRUNK prototype (design-review/common.css -> b.css -> b-trunk.css),
+// transferred in the same cascade order. Components read class names via styles["kebab-name"].
+@use "design/common";
+@use "design/layout";
+@use "design/typography";
+@use "design/accessibility";

@@ -1,0 +1,9 @@
+// Not in the approved prototype: keyboard focus rings must stay visible over the dark hero photograph.
+// (The default ring, var(--accent), is too faint there.) The mobile menu panel is paper-coloured and keeps the default ring.
+.header .brand:focus-visible,
+.header .desktop-nav a:focus-visible,
+.header .lang:focus-visible,
+.header .menu-toggle:focus-visible,
+.hero > a:focus-visible {
+  outline-color: #fff;
+}
